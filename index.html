@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Libreta SQL — Guía completa de Bases de Datos Relacionales y SQL desde básico hasta avanzado." />
+  <title>Libreta SQL — Bases de Datos Relacionales</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+<!-- ── Overlay for mobile ────────────────────────────────── -->
+<div id="sidebar-overlay"></div>
+
+<!-- ── Toast notification ───────────────────────────────── -->
+<div id="toast" class="toast" style="
+  position:fixed;bottom:1.5rem;right:1.5rem;
+  background:var(--color-code-bg);color:#E2E8F0;
+  padding:.6rem 1.25rem;border-radius:8px;
+  font-size:.875rem;z-index:9999;
+  box-shadow:0 4px 16px rgba(0,0,0,.3);
+  opacity:0;transition:opacity .25s;pointer-events:none;
+"></div>
+
+<!-- ── App wrapper ──────────────────────────────────────── -->
+<div id="app">
+
+  <!-- ── Header ─────────────────────────────────────────── -->
+  <header id="header">
+    <button id="btn-menu" aria-label="Abrir menú">☰</button>
+
+    <a id="header-logo" href="#home">
+      <div class="logo-icon">🗄</div>
+      <span>Libreta SQL</span>
+    </a>
+
+    <div id="search-wrapper">
+      <span id="search-icon">🔍</span>
+      <input
+        id="search-input"
+        type="search"
+        placeholder="Buscar tema..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <div id="search-results"></div>
+    </div>
+
+    <div class="header-actions">
+      <button id="btn-theme" title="Cambiar tema">🌙</button>
+    </div>
+  </header>
+
+  <!-- ── Sidebar ────────────────────────────────────────── -->
+  <nav id="sidebar" aria-label="Navegación de temas"></nav>
+
+  <!-- ── Main content ───────────────────────────────────── -->
+  <main id="main">
+    <!-- Contenido cargado dinámicamente por app.js -->
+    <div style="display:flex;align-items:center;justify-content:center;height:60vh;color:var(--color-text-muted)">
+      <div style="text-align:center">
+        <div style="font-size:3rem;margin-bottom:1rem">🗄️</div>
+        <div>Cargando Libreta SQL...</div>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<!-- ── Toast style fix ──────────────────────────────────── -->
+<style>
+  .toast.visible { opacity: 1 !important; pointer-events: auto !important; }
+  .toast.success { border-left: 4px solid #10B981; }
+</style>
+
+<!-- ── sql.js — SQLite en el navegador ──────────────────────── -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+
+<!-- ── Data files ────────────────────────────────────────── -->
+<script src="data/topics.js"></script>
+<script src="data/exercises.js"></script>
+<script src="data/lab-schema.js"></script>
+
+<!-- ── App ───────────────────────────────────────────────── -->
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>
